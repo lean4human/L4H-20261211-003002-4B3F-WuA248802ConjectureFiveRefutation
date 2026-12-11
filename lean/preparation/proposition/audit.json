@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The entry has offset zero. The argument of the least prime factor at sequence index zero is eleven, and the smallest conjecture index is six.",
+      "clause": "sequence-definition",
+      "conclusion": "The Lean expression specifies exactly the sequence value at the conjecture index before its comparison with 1669.",
+      "definitions": "The least prime factor is Nat.minFac. The inner power of two is increased by two before exponentiating again, and three is added outside the outer power.",
+      "dependencies": "The target uses the natural number power and least prime factor operations available from Mathlib.",
+      "hypotheses": "Every progression index is nonnegative. The parameter restriction concerns application of the conjecture and leaves the sequence definition total at natural indices.",
+      "nonvacuity": "Every argument of the least prime factor operation is at least eleven, so the exceptional natural number arguments zero and one never arise.",
+      "quantifiers": "The entry defines the sequence at every nonnegative index. The target evaluates it at the index induced by each conjecture parameter.",
+      "scope_and_credit": "The sequence definition is in the OEIS name field. Arkadiusz Wesolowski contributed the entry in October 2014.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parameter zero is allowed and gives index six. Parameter two is excluded along with every other natural number of the same residue class.",
+      "clause": "parameter-domain",
+      "conclusion": "The conjectured equality is required at the progression indices coming from the admissible parameters described in the original fifth conjecture.",
+      "definitions": "The progression index is one hundred thirty-eight times the parameter plus six. The residue is the natural remainder on division by five.",
+      "dependencies": "The parameter sort and restriction use natural numbers, natural remainder, and logical implication.",
+      "hypotheses": "The implication applies exactly when the parameter does not have remainder two upon division by five.",
+      "nonvacuity": "Parameter zero meets the remainder restriction, as does every nonnegative multiple of five.",
+      "quantifiers": "The positive conjecture quantifies over every natural number before applying its residue restriction. The refutation must find an admissible parameter.",
+      "scope_and_credit": "Chai Wah Wu states this congruence restriction independently in the fifth conjecture of his October 2019 entry contribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter zero the equality inside the conjecture compares the sequence value at index six with 1669.",
+      "clause": "asserted-equality",
+      "conclusion": "The original conjecture requires the least prime factor itself to equal 1669. Lean states this equality explicitly inside the negation.",
+      "definitions": "The left hand side is the least prime factor at the original progression index, with both nested powers taken in natural numbers.",
+      "dependencies": "The equality uses the Mathlib least prime factor operation and the natural numeral one thousand six hundred sixty-nine.",
+      "hypotheses": "The equality is tested with a nonnegative parameter whose remainder on division by five differs from two.",
+      "nonvacuity": "There are admissible indices at which to test the equality because the parameter class includes all nonnegative multiples of five.",
+      "quantifiers": "The equality belongs to the conditional universal conjecture and concerns each parameter satisfying the stated natural number and remainder conditions.",
+      "scope_and_credit": "The asserted equality and its constant come from the fifth conjecture in Chai Wah Wu’s dated OEIS contribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness search includes parameter zero and excludes the residue class of two, preserving the parameter domain of the original conjecture.",
+      "clause": "refutation-obligation",
+      "conclusion": "The frozen target negates the entire fifth conjecture. A proof of the target establishes a counterexample to that conjecture.",
+      "definitions": "A refutation witness uses the same progression and least prime factor sequence that occur in the positive conjecture.",
+      "dependencies": "Classical quantifier negation relates the existential wording to the Lean target. The target contains the negated universal and Mathlib arithmetic.",
+      "hypotheses": "A witness must be a natural number whose remainder on division by five differs from two, exactly as required in the original conjecture.",
+      "nonvacuity": "Eligible parameters include zero and one. An actual proof of refutation must also establish inequality with the asserted constant for an eligible parameter.",
+      "quantifiers": "The negated conditional universal is equivalent in classical logic to existence of a natural parameter satisfying the condition and violating the equality.",
+      "scope_and_credit": "The conjecture is due to Chai Wah Wu. This task asks for a refutation of his fifth conjecture and keeps its entire original scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "370855501db73a20c596ee76153f76efd08b79a5db011e444b0efe924e8acdc3",
+  "repository": "lean4human/L4H-20261211-003002-4B3F-WuA248802ConjectureFiveRefutation",
+  "reviewer_operation": "site-review--aI6t3xaYteJ69N4RZv-o6qI5dtzoliKIKBsTLBBK1M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the full sequence definition, all admissible parameters, the index progression and the asserted least prime factor. The Lean expression retains each of these parts and negates the entire restricted universal, as required by the counterexample request. The OEIS entry assigns the fifth conjecture to Chai Wah Wu’s dated contribution. Its fifth and sixth conjectures have separate original statements.",
+  "source_digest": "e74a5d34e9562a243577663f895888a707db727e4d72e65b3d26d87807fc8152",
+  "target_id": "proposition"
+}

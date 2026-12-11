@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(k)$ be the smallest prime factor of $2^{2^k+2}+3$ for each nonnegative integer $k$.",
+      "id": "sequence-definition",
+      "lean_fragment": "Nat.minFac ((2 : ℕ) ^ (2 ^ (138 * n + 6) + 2) + 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameter $n$ ranges over $\\mathbb{Z}_{\\ge 0}$ and satisfies $n\\not\\equiv 2\\pmod{5}$. The index of the sequence is $138n+6$.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ n : ℕ, n % 5 ≠ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Chai Wah Wu’s fifth conjecture asserts that $$a(138n+6)=1669$$ for every nonnegative integer $n$ satisfying $n\\not\\equiv 2\\pmod{5}$.",
+      "id": "asserted-equality",
+      "lean_fragment": "Nat.minFac ((2 : ℕ) ^ (2 ^ (138 * n + 6) + 2) + 3) = 1669",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Refute this conjecture by proving that there exists such an $n$ for which $a(138n+6)\\ne 1669$.",
+      "id": "refutation-obligation",
+      "lean_fragment": "¬ (∀ n : ℕ, n % 5 ≠ 2 →\n    Nat.minFac ((2 : ℕ) ^ (2 ^ (138 * n + 6) + 2) + 3) = 1669)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-397d04e113db2affdcb2a2bb6aebf37f2049d320",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks for a counterexample to the complete conjecture. The witness must be a nonnegative parameter whose remainder on division by five differs from two, and whose sequence value differs from one thousand six hundred sixty-nine.",
+      "credit": "Chai Wah Wu posed the fifth conjecture in October 2019. Arkadiusz Wesolowski contributed the sequence in October 2014. Ralf Stephan later reported an autonomous agent’s proofs of the first and fourth conjectures.",
+      "motivation": "The fifth conjecture tests whether a single residue restriction suffices to force a fixed least prime factor along the stated arithmetic progression.",
+      "statement": "Let $a(k)$ be the smallest prime factor of $2^{2^k+2}+3$ for each nonnegative integer $k$. Chai Wah Wu’s fifth conjecture asserts that $$a(138n+6)=1669$$ for every nonnegative integer $n$ satisfying $n\\not\\equiv 2\\pmod{5}$. Refute this conjecture by proving that there exists such an $n$ for which $a(138n+6)\\ne 1669$.",
+      "title": "Refuting Wu’s fifth conjecture on the least prime factor in OEIS A248802"
+    },
+    "zh": {
+      "contribution": "形式化目标要求给出完整猜想的反例。反例参数须为非负整数，除以五的余数异于二，且相应的数列值异于一千六百六十九。",
+      "credit": "第五猜想由 Chai Wah Wu 于二零一九年十月提出，数列由 Arkadiusz Wesolowski 于二零一四年十月提交。Ralf Stephan 后来记载第一和第四猜想由自主代理证明。",
+      "motivation": "第五猜想考察排除模五余二的参数后，这条等差下标上的最小素因子是否恒定。",
+      "statement": "对每个非负整数 $k$，令 $a(k)$ 为 $2^{2^k+2}+3$ 的最小素因子。Chai Wah Wu 的第五猜想断言对所有满足 $n\\not\\equiv 2\\pmod{5}$ 的非负整数 $n$，均有 $$a(138n+6)=1669$$。证明存在满足上述条件且 $a(138n+6)\\ne 1669$ 的 $n$，从而反驳该猜想。",
+      "title": "反驳 Wu 关于 OEIS A248802 最小素因子的第五猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-003002-4B3F-WuA248802ConjectureFiveRefutation",
+  "review_scope": {
+    "boundary_cases": "Parameter zero is within the domain and gives sequence index six. The parameter two is excluded, together with its residue class modulo five.",
+    "correspondence": {
+      "conclusion": "Wu’s assertion is equality with 1669 throughout the stated domain. The frozen proposition negates that entire assertion.",
+      "correspondence": "Substituting the progression index into the source sequence definition gives the Lean arithmetic expression. Negating the conditional universal expresses the manuscript’s request for an admissible counterexample.",
+      "definitions": "The OEIS name field defines the sequence as a least prime factor. The indexed number is the outer power of two with exponent equal to the inner power of two plus two, followed by an addition of three.",
+      "hypotheses": "The parameter is a natural number, including zero, and its remainder on division by five differs from two.",
+      "reviewer": "site-review--aI6t3xaYteJ69N4RZv-o6qI5dtzoliKIKBsTLBBK1M",
+      "scope": "The review covers the separately posed fifth conjecture in full. The sixth conjecture is a separate statement which uses the fifth domain as one of its exclusions.",
+      "source_statement": "In his October 21, 2019 contribution to OEIS A248802, Chai Wah Wu separately numbered the fifth conjecture and asserted a constant value along the progression with the stated remainder restriction."
+    },
+    "dependencies": "The target imports Mathlib and uses natural number exponentiation, remainder, and Nat.minFac. Classical negation of the restricted universal accounts for the counterexample formulation.",
+    "domains": "Both the progression parameter and the sequence index are natural numbers. The argument of the least prime factor operation is a natural number greater than one.",
+    "nonvacuity": "The residue condition admits all nonnegative multiples of five and thus admits infinitely many progression indices.",
+    "preparer": "site-publication-397d04e113db2affdcb2a2bb6aebf37f2049d320",
+    "reviewer": "site-review--aI6t3xaYteJ69N4RZv-o6qI5dtzoliKIKBsTLBBK1M",
+    "source_sha256": "e74a5d34e9562a243577663f895888a707db727e4d72e65b3d26d87807fc8152",
+    "target_digest": "bb739d751c96e670dddd54d7270a197ff0f66ff209e5b0bc0385c1acb0b71bcf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "OEIS entry A248802, Comments, Conjecture 5 in Chai Wah Wu’s contribution dated October 21, 2019.",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu posed the fifth conjecture on October 21, 2019. The sequence entry was contributed by Arkadiusz Wesolowski on October 14, 2014. The entry also records proofs of the first and fourth conjectures in a comment by Ralf Stephan dated May 26, 2026. The fourth conjecture's domain overlaps the fifth.",
+    "revision": "397d04e113db2affdcb2a2bb6aebf37f2049d320",
+    "sha256": "e74a5d34e9562a243577663f895888a707db727e4d72e65b3d26d87807fc8152"
+  },
+  "source_digest": "e74a5d34e9562a243577663f895888a707db727e4d72e65b3d26d87807fc8152",
+  "sources": {
+    "README.md": {
+      "sha256": "e74a5d34e9562a243577663f895888a707db727e4d72e65b3d26d87807fc8152"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ¬ (∀ n : ℕ, n % 5 ≠ 2 →\n    Nat.minFac ((2 : ℕ) ^ (2 ^ (138 * n + 6) + 2) + 3) = 1669)\n",
+    "state": "preparing",
+    "target_digest": "bb739d751c96e670dddd54d7270a197ff0f66ff209e5b0bc0385c1acb0b71bcf"
+  },
+  "target_id": "proposition"
+}
