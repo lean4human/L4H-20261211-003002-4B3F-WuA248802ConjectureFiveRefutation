@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-003002-4B3F-WuA248802ConjectureFiveRefutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(k)$ be the smallest prime factor of $2^{2^k+2}+3$ for each nonnegative integer $k$. Chai Wah Wu’s fifth conjecture asserts that $$a(138n+6)=1669$$ for every nonnegative integer $n$ satisfying $n\\not\\equiv 2\\pmod{5}$. Refute this conjecture by proving that there exists such an $n$ for which $a(138n+6)\\ne 1669$.",
+          "title": "Refuting Wu’s fifth conjecture on the least prime factor in OEIS A248802",
+          "value": "A counterexample to the asserted constant least prime factor on the stated arithmetic progression establishes that its congruence restriction is insufficient to ensure that least prime factor. The refutation addresses the full original domain, including the restriction on its parameter."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $k$，令 $a(k)$ 为 $2^{2^k+2}+3$ 的最小素因子。Chai Wah Wu 的第五猜想断言对所有满足 $n\\not\\equiv 2\\pmod{5}$ 的非负整数 $n$，均有 $$a(138n+6)=1669$$。证明存在满足上述条件且 $a(138n+6)\\ne 1669$ 的 $n$，从而反驳该猜想。",
+          "title": "反驳 Wu 关于 OEIS A248802 最小素因子的第五猜想",
+          "value": "通过完整原定义域内的反例，证明原猜想所要求的同余限制不足以保证该等差下标上的最小素因子为指定常数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "OEIS entry A248802, Comments, Conjecture 5 in Chai Wah Wu’s contribution dated October 21, 2019.",
+        "path": "README.md",
+        "prior_credit": "Chai Wah Wu posed the fifth conjecture on October 21, 2019. The sequence entry was contributed by Arkadiusz Wesolowski on October 14, 2014. The entry also records proofs of the first and fourth conjectures in a comment by Ralf Stephan dated May 26, 2026. The fourth conjecture's domain overlaps the fifth.",
+        "revision": "397d04e113db2affdcb2a2bb6aebf37f2049d320",
+        "sha256": "e74a5d34e9562a243577663f895888a707db727e4d72e65b3d26d87807fc8152"
+      },
+      "state": "preparing",
+      "target_digest": "bb739d751c96e670dddd54d7270a197ff0f66ff209e5b0bc0385c1acb0b71bcf"
+    }
+  }
 }
