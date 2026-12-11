@@ -24,6 +24,30 @@
           "value": "通过完整原定义域内的反例，证明原猜想所要求的同余限制不足以保证该等差下标上的最小素因子为指定常数。"
         }
       },
+      "review": {
+        "boundary_cases": "Parameter zero is within the domain and gives sequence index six. The parameter two is excluded, together with its residue class modulo five.",
+        "correspondence": {
+          "conclusion": "Wu’s assertion is equality with 1669 throughout the stated domain. The frozen proposition negates that entire assertion.",
+          "correspondence": "Substituting the progression index into the source sequence definition gives the Lean arithmetic expression. Negating the conditional universal expresses the manuscript’s request for an admissible counterexample.",
+          "definitions": "The OEIS name field defines the sequence as a least prime factor. The indexed number is the outer power of two with exponent equal to the inner power of two plus two, followed by an addition of three.",
+          "hypotheses": "The parameter is a natural number, including zero, and its remainder on division by five differs from two.",
+          "reviewer": "site-review--aI6t3xaYteJ69N4RZv-o6qI5dtzoliKIKBsTLBBK1M",
+          "scope": "The review covers the separately posed fifth conjecture in full. The sixth conjecture is a separate statement which uses the fifth domain as one of its exclusions.",
+          "source_statement": "In his October 21, 2019 contribution to OEIS A248802, Chai Wah Wu separately numbered the fifth conjecture and asserted a constant value along the progression with the stated remainder restriction."
+        },
+        "dependencies": "The target imports Mathlib and uses natural number exponentiation, remainder, and Nat.minFac. Classical negation of the restricted universal accounts for the counterexample formulation.",
+        "domains": "Both the progression parameter and the sequence index are natural numbers. The argument of the least prime factor operation is a natural number greater than one.",
+        "evidence": {
+          "audit_sha256": "393bf0622490a80a6c6f074e9bddb52b5f0a4e24962f44031cb534a1618e8545",
+          "owner_pull_request": 1,
+          "proposal_sha256": "370855501db73a20c596ee76153f76efd08b79a5db011e444b0efe924e8acdc3"
+        },
+        "nonvacuity": "The residue condition admits all nonnegative multiples of five and thus admits infinitely many progression indices.",
+        "preparer": "site-publication-397d04e113db2affdcb2a2bb6aebf37f2049d320",
+        "reviewer": "site-review--aI6t3xaYteJ69N4RZv-o6qI5dtzoliKIKBsTLBBK1M",
+        "source_sha256": "e74a5d34e9562a243577663f895888a707db727e4d72e65b3d26d87807fc8152",
+        "target_digest": "bb739d751c96e670dddd54d7270a197ff0f66ff209e5b0bc0385c1acb0b71bcf"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "397d04e113db2affdcb2a2bb6aebf37f2049d320",
         "sha256": "e74a5d34e9562a243577663f895888a707db727e4d72e65b3d26d87807fc8152"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bb739d751c96e670dddd54d7270a197ff0f66ff209e5b0bc0385c1acb0b71bcf"
     }
   }
